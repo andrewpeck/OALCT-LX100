@@ -1,0 +1,96 @@
+#+TITLE: ALCT Spartan-6 LX100 Mezzanine
+#+OPTIONS: toc:2 num:nil
+
+This repository holds the Altium design for the ALCT Spartan-6 LX100
+mezzanine, produced for the CSC Phase 2 Upgrade. The documentation and
+design files below are archived from the CMS TWiki topic
+[[https://twiki.cern.ch/twiki/bin/view/CMS/ALCTCSCPhase2Upgrade][ALCTCSCPhase2Upgrade]].
+
+Slides from the ALCT mezzanine Production Readiness Review, held on 8 June
+2018 ([[https://indico.cern.ch/event/734723/][indico]]), provide additional information:
+[[file:assets/20180608_alct_mezzanines_prr.pdf][20180608_alct_mezzanines_prr.pdf]]. The committee conclusions from the review
+are available here: [[file:assets/ALCT_MEZ_Review_w_append.pdf][ALCT_MEZ_Review_w_append.pdf]].
+
+Below, Version 1 refers to prototypes, Version 2 has been used for the
+production runs.
+
+* Overview
+
+The ALCT Spartan-6 LX100 mezzanine is designed as a replacement for
+ALCT-288 and ALCT-384 motherboards, intended to be used in ME1/1, ME1/2,
+ME2/2, ME3/2.
+
+Relative to the 2012 Spartan-6 mezzanine, the new LX100 mezzanine adds two
+principal features:
+
+1. GBTx chip provides 14 e-links delivering up to 4.48 Gbps user bandwidth
+   to the DAQ
+2. GBTx chip provides provisions for EEPROM-Less configuration of the FPGA
+
+A smaller FPGA is used in this card due to the reduced IO requirements in
+non-672 cards, resulting in simplification and cost saving over the large
+number of cards being produced.
+
+#+CAPTION: ALCT Spartan-6 LX100 mezzanine, v2 (2018-09-06)
+#+ATTR_HTML: :width 600
+[[file:assets/alct_mez_lx100.jpg]]
+
+* Documentation
+
+- pdf: [[file:assets/ALCT_spartan-6_lx100_specification.pdf][ALCT_spartan-6_lx100_specification.pdf]]
+- word: [[file:assets/ALCT_spartan-6_lx100_specification.docx][ALCT_spartan-6_lx100_specification.docx]]
+
+* Design Files
+** Version 2
+
+- v2 2018-09-06 Fabrication Files (includes Gerber, ODB, NCdrill, BOM, etc):
+  - [[file:assets/alct_mez_lx100_20180906_v2p0_for_pactron_with_odb.zip][alct_mez_lx100_20180906_v2p0_for_pactron_with_odb.zip]]
+- v2 2018-09-06 Design files (includes Altium files):
+  - [[file:assets/LX100_v2_20180906.tar.gz][LX100_v2_20180906.tar.gz]]
+  - [[file:assets/ALCT_MEZ_LX100_PCB_PROJECT_20180906.zip][ALCT_MEZ_LX100_PCB_PROJECT_20180906.zip]]
+- v2 2018-09-06 schematics PDF:
+  - [[file:assets/ALCT_MEZ_LX100_Schematic_Color_2018-09-06_v2.pdf][ALCT_MEZ_LX100_Schematic_Color_2018-09-06_v2.pdf]]
+- v2 2018-09-06 layout PDF:
+  - [[file:assets/ALCT_MEZ_LX100_Layout_2018-09-06_v2.pdf][ALCT_MEZ_LX100_Layout_2018-09-06_v2.pdf]]
+- v2 2018-09-06 assembly drawing:
+  - [[file:assets/ALCT_MEZ_LX100_Assembly_Top_2018-09-06_v2.pdf][ALCT_MEZ_LX100_Assembly_Top_2018-09-06_v2.pdf]]
+  - [[file:assets/ALCT_MEZ_LX100_Assembly_Bottom_2018-09-06_v2.pdf][ALCT_MEZ_LX100_Assembly_Bottom_2018-09-06_v2.pdf]]
+- v2 2018-09-06 Cooling Cover (Front Panel Designer):
+  - [[file:assets/lx100_me11_cooling_cover_v2p4.fpd][lx100_me11_cooling_cover_v2p4.fpd]]
+  - [[file:assets/lx100_me11_cooling_cover_v2p0.fpd][lx100_me11_cooling_cover_v2p0.fpd]]
+- v2 2018-09-06 Bill of Materials:
+  - [[file:assets/ALCT_MEZ_LX100_BOM_2018-09-06_v2.csv][ALCT_MEZ_LX100_BOM_2018-09-06_v2.csv]]
+- UCF Files:
+  - [[file:assets/LX100_v2_alct288.ucf][LX100_v2_alct288.ucf]]
+  - [[file:assets/LX100_v2_alct384.ucf][LX100_v2_alct384.ucf]]
+- [[file:assets/GBTX_alct_widebus_pa4_FINAL.txt][GBTX_alct_widebus_pa4_FINAL.txt]]
+
+** Version 1
+
+- v1 2018-01-26 prototype files (includes schematic, layout, BOM, gerbers):
+  - [[file:assets/LX100_v1_20180126.tar.gz][LX100_v1_20180126.tar.gz]]
+- v1 2018-01-26 prototype schematics PDF:
+  - [[file:assets/ALCT_MEZ_LX100_Schematic_Color_2018-01-26_v1.pdf][ALCT_MEZ_LX100_Schematic_Color_2018-01-26_v1.pdf]]
+- v1 2018-01-26 prototype layout PDF:
+  - [[file:assets/ALCT_MEZ_LX100_Layout_2018-01-26_v1.pdf][ALCT_MEZ_LX100_Layout_2018-01-26_v1.pdf]]
+- v1 2018-01-26 prototype assembly drawing:
+  - [[file:assets/ALCT_MEZ_LX100_Assembly_Top_2018-01-26_v1.pdf][ALCT_MEZ_LX100_Assembly_Top_2018-01-26_v1.pdf]]
+  - [[file:assets/ALCT_MEZ_LX100_Assembly_Bottom_2018-01-26_v1.pdf][ALCT_MEZ_LX100_Assembly_Bottom_2018-01-26_v1.pdf]]
+
+* Radiation testing
+
+For 3000 fb^-1 of HL-LHC running, the maximum expected TID for the
+ALCT-LX100 is 6 kRad.
+
+All parts used on the ALCT-LX100 ([[file:assets/Bill_of_Materials-ALCT_MEZ_LX100.csv][BOM]]) have been tested with TIDs equal or
+greater to 30 kRad. Slides 62-64 of the ALCT talk in the ESR
+([[file:assets/18-07-02_Andrew_Peck_-_alct_mezzanines_esr_v6.pdf][pdf]]) lay out the tests for each part:
+
+- Most parts were also used in the ALCT-S6 board, installed during LS1.
+  These parts were successfully tested in June 2012 at the UC Davis
+  cyclotron to 30 kRad ([[file:assets/12-07-20_Jay_Hauser_-_ALCT_mezz_for_ME11-2.pdf][pdf]])
+- The new XC6SLX100 FPGA is the same family as the XC6SLX150T, which was
+  successfully tested in April 2013 at the UC Davis cyclotron to 100 kRad
+  ([[file:assets/13-04-01_Davis_LX150T_MPC_tests.pdf][pdf]]).
+- The GBTx and the VTRx are radiation-hard parts qualified by CERN
+  ([[file:assets/gbtxManual.pdf][GBTx pdf]], [[file:assets/VTRx_Spec_v2.2.pdf][VTRx pdf]])
